@@ -123,6 +123,7 @@
   .secpage .secdetails { font-size: 16px; line-height: 44px; min-height: 48px; }
   .secpage .secleft h2 { font-size: 25px; line-height: 34px; }
   .secpage .secbtn { height: 50px; margin-top: auto; border-radius: 12px; }
+  .secpage .secbtn:not(:disabled):active { margin-top: auto; margin-bottom: 4px; }
 }
 
 /* Neutral surfaces are shared by every screen with an appearance preference. */

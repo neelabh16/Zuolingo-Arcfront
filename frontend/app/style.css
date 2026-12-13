@@ -3754,6 +3754,10 @@ textarea:disabled,
   padding: 10px 14px;
   white-space: nowrap;
 }
+.btn.secbtn:not(:disabled):active {
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
 .btn.blue.secbtn {
   background: #49c0f8;
   border-color: #1899d6;
