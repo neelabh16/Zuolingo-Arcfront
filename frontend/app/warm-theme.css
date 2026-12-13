@@ -58,8 +58,10 @@
 }
 @media (max-width: 650px) {
   .darkonboard .onfoot { padding-block: 14px max(14px, env(safe-area-inset-bottom)); }
+  .darkonboard .onfoot > div > span:empty { display: none; }
   .darkonboard .onfoot .btn { min-width: 0; }
-  .darkonboard .onfoot .onnext { flex: 1; max-width: 320px; }
+  .darkonboard .onfoot .onnext,
+  .darkonboard .onfoot .onnextblue { flex: 1; width: 100%; max-width: none; }
 }
 
 /* Keep the open lesson above the path and its label clear of the card. */

@@ -1206,6 +1206,7 @@ export default function Dashboard({ path, guidebookUnit }: { path: string; guide
                       <select
                         id="dark-mode-select"
                         className="prefselect"
+                        style={{ appearance: "none", WebkitAppearance: "none" }}
                         value={themeMode}
                         onChange={(e) => {
                           const next = e.target.value as ThemeMode;

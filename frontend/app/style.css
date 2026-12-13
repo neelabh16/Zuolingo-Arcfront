@@ -4199,6 +4199,7 @@ textarea:disabled,
   -moz-appearance: none;
   appearance: none;
   background: var(--ui-paper, #131f24);
+  background-image: none;
   border: 2px solid var(--ui-line, #37464f);
   border-bottom-width: 4px;
   border-radius: 12px;
@@ -4208,6 +4209,9 @@ textarea:disabled,
   letter-spacing: 0.6px;
   text-transform: uppercase;
   cursor: pointer;
+}
+.prefselect::-ms-expand {
+  display: none;
 }
 .prefselect:focus-visible {
   outline: none;
@@ -4362,7 +4366,7 @@ html[data-anim="off"] *::after {
   border: 2px solid #37464f;
   border-radius: 16px;
   background: #131f24;
-  min-width: min(360px, 100%);
+  width: 100%;
 }
 .gbphrase::before {
   content: "";
@@ -4525,4 +4529,73 @@ html[data-anim="off"] *::after {
 .shell[data-theme="light"] .gbtable td {
   background: #ffffff;
   color: #3c3c3c;
+}
+.flagstrip > div {
+  -webkit-mask-image: linear-gradient(to right, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, black 92%, transparent 100%);
+}
+@media (max-width: 800px) {
+  .rail {
+    position: sticky;
+    top: 0;
+    padding: 4px 0 8px;
+  }
+  .railfooter {
+    display: none;
+  }
+  .dashboard {
+    width: 100%;
+    padding-top: 18px;
+  }
+  .settingsrail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 8px 0 4px;
+  }
+  .settingsrail .railcard.settingsnav {
+    display: flex;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .prefpage {
+    padding-top: 6px;
+  }
+}
+@media (max-width: 600px) {
+  .socialrow {
+    grid-template-columns: 1fr;
+  }
+  .shell .moremenu {
+    position: fixed;
+    left: auto;
+    right: 12px;
+    bottom: 72px;
+    top: auto;
+    width: min(260px, calc(100vw - 24px));
+  }
+  .scrolltop {
+    bottom: 82px;
+    right: 16px;
+  }
+  .shoprow {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .shoprow > div {
+    flex: 1;
+    min-width: 180px;
+  }
+  .shoprow .shopact {
+    width: 100%;
+    margin-left: 0;
+  }
+  .lessonfoot > div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .lessonfoot .btn {
+    width: 100%;
+  }
 }
