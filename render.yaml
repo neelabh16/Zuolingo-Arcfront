@@ -21,9 +21,6 @@ services:
     startCommand: npm run start -- -p $PORT
     envVars:
       - key: API_ORIGIN
-        fromService:
-          type: web
-          name: zuolingo-api
-          property: hostport
+        value: https://zuolingo-api.onrender.com
       - key: NODE_VERSION
         value: "22"
