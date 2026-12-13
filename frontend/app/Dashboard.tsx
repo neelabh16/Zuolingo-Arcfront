@@ -149,7 +149,11 @@ export default function Dashboard({ path, guidebookUnit }: { path: string; guide
   const [more, setMore] = useState(false);
   const [error, setError] = useState("");
   const [showTop, setShowTop] = useState(false);
-  const [jumpUnit, setJumpUnit] = useState<{ id: number; title: string }>();
+  const [jumpUnit, setJumpUnit] = useState<{
+    id: number;
+    title: string;
+    section?: number;
+  }>();
   const [chestReward, setChestReward] = useState<{ unit: number; reward: number }>();
   const [soonFeature, setSoonFeature] = useState("");
   const [viewSection, setViewSection] = useState(1);
@@ -652,15 +656,20 @@ export default function Dashboard({ path, guidebookUnit }: { path: string; guide
                 <button
                   type="button"
                   className="btn jumpsectionbtn"
-                  onClick={() =>
+                  onClick={() => {
+                    const nextSec = effectiveSection < 8 ? effectiveSection + 1 : 8;
+                    const firstUnitOfNext = learner.units.find(
+                      (u) => (u.section ?? 1) === nextSec,
+                    );
                     setJumpUnit({
-                      id: learner.units.length + 1,
+                      id: firstUnitOfNext?.id ?? learner.units.length + 1,
+                      section: nextSec,
                       title:
                         effectiveSection < 8
-                          ? t.dash.sectionN.replace("{n}", String(effectiveSection + 1))
+                          ? t.dash.sectionN.replace("{n}", String(nextSec))
                           : t.dash.dailyRefresh,
-                    })
-                  }
+                    });
+                  }}
                 >
                   {t.dash.jumpHereQ}
                 </button>
@@ -1547,9 +1556,11 @@ export default function Dashboard({ path, guidebookUnit }: { path: string; guide
       {jumpUnit && (
         <Modal
           title={
-            jumpUnit.id > learner.units.length
-              ? t.popups.jumpSection2
-              : t.popups.jumpUnit.replace("{unit}", String(jumpUnit.id))
+            jumpUnit.section
+              ? t.popups.jumpSection2.replace("2", String(jumpUnit.section))
+              : jumpUnit.id > learner.units.length
+                ? t.popups.jumpSection2
+                : t.popups.jumpUnit.replace("{unit}", String(jumpUnit.id))
           }
           onClose={() => setJumpUnit(undefined)}
         >
@@ -1561,8 +1572,18 @@ export default function Dashboard({ path, guidebookUnit }: { path: string; guide
             className="btn green"
             onClick={async () => {
               try {
-                await api(`jump/${jumpUnit.id}`, {});
+                const endpoint = jumpUnit.section
+                  ? `jump/${jumpUnit.id}?section=${jumpUnit.section}`
+                  : `jump/${jumpUnit.id}`;
+                await api(endpoint, {});
                 await refresh();
+                if (jumpUnit.section) {
+                  setViewSection(jumpUnit.section);
+                  localStorage.setItem(
+                    `zu_view_section_${learner.id}`,
+                    String(jumpUnit.section),
+                  );
+                }
                 setMessage(`Unlocked ${jumpUnit.title}!`);
               } catch (e) {
                 setMessage((e as Error).message);

@@ -357,6 +357,8 @@ def jump_to_unit(unit: int, req: Request, section: int = 0):
                 WHERE COALESCE(u.section, 1) < ?""",
                 (section,),
             ).fetchall()
+        elif section == 1:
+            rows = []
         else:
             rows = db.execute(
                 """SELECT l.id FROM lessons l
