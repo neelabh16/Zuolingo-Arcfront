@@ -94,20 +94,6 @@ Open [http://localhost:3000](http://localhost:3000). Next.js proxies `/api/*` re
 
 Interactive OpenAPI docs are available at [http://127.0.0.1:8013/docs](http://127.0.0.1:8013/docs).
 
-## Deployment (Render Blueprint)
-
-**Live URL:** [https://zuolingo-web.onrender.com/](https://zuolingo-web.onrender.com/)
-
-The repository includes a [render.yaml](render.yaml) Blueprint defining both services:
-
-1. **`zuolingo-api`**: Python FastAPI + SQLite web service (`rootDir: backend`, `uvicorn main:app --host 0.0.0.0 --port $PORT`, `COOKIE_SECURE=1`).
-2. **`zuolingo-web`**: Next.js web service (`rootDir: frontend`, `npm ci && npm run build`, `npm run start -- -p $PORT`), with `API_ORIGIN` automatically wired to `zuolingo-api`.
-
-To deploy on Render:
-1. Open [dashboard.render.com](https://dashboard.render.com/) -> **New +** -> **Blueprint**.
-2. Connect `neelabh16/Zuolingo-Arcfront` and click **Apply**.
-3. *(Optional)* To persist SQLite across restarts on a paid Render Starter plan, mount a Persistent Disk at `/data` on `zuolingo-api` and set `ZUOLINGO_DB=/data/zuolingo.sqlite3`.
-
 ## Assumptions & Notes
 
 - **Auth & Sessions:** Profiles are scoped per browser via HTTP-only `zu_device` and `zu_session` cookies; social OAuth buttons (Google, Facebook, Apple) are `"Coming soon"` placeholders.
