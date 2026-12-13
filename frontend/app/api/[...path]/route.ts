@@ -21,7 +21,6 @@ async function proxy(
   const search = req.nextUrl.search;
   const suffix = `/api/${path.join("/")}${search}`;
   const primary = resolveOrigin().replace(/\/$/, "");
-  const fallback = "https://zuolingo-api.onrender.com";
 
   const headers = new Headers();
   const cookie = req.headers.get("cookie");
@@ -40,25 +39,14 @@ async function proxy(
       method: req.method,
       headers,
       body,
+      cache: "no-store",
       redirect: "manual",
     });
   } catch {
-    if (primary !== fallback && process.env.NODE_ENV === "production") {
-      upstream = await fetch(`${fallback}${suffix}`, {
-        method: req.method,
-        headers,
-        body,
-        redirect: "manual",
-      });
-    } else {
-      return Response.json(
-        { detail: "Backend API is unreachable." },
-        { status: 502 },
-      );
-    }
+    return Response.json({ detail: "Backend API is unreachable." }, { status: 502 });
   }
 
-  const outHeaders = new Headers();
+  const outHeaders = new Headers({ "Cache-Control": "private, no-store" });
   const resType = upstream.headers.get("content-type");
   if (resType) outHeaders.set("content-type", resType);
 

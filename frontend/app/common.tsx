@@ -19,6 +19,7 @@ export type Skill = {
   legendary?: boolean | number;
 };
 export type State = {
+  id: number;
   name: string;
   goal: number;
   joined: string;

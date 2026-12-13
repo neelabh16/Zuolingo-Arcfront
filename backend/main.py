@@ -60,7 +60,7 @@ def learner(req, db):
 
 
 class Profile(BaseModel):
-    name: str = Field(min_length=1, max_length=36)
+    name: str = Field(min_length=1, max_length=120)
     email: str | None = Field(default=None, max_length=120)
     age: int | None = Field(default=None, ge=1, le=129)
     password: str | None = Field(default=None, max_length=128)
@@ -93,7 +93,7 @@ def profiles(req: Request, response: Response):
         return [
             r[0]
             for r in db.execute(
-                "SELECT name FROM learners WHERE device=? ORDER BY id DESC", (key,)
+                "SELECT name FROM learners WHERE device=? AND password_hash IS NOT NULL ORDER BY id DESC", (key,)
             )
         ]
 
@@ -107,45 +107,42 @@ def profile(action: str, data: Profile, req: Request, response: Response):
         if not name or action not in ("demo", "login", "signup"):
             raise HTTPException(400, "Choose a valid name.")
         if action == "login":
-            row = db.execute(
-                """SELECT id, password_hash FROM learners
-                WHERE device=? AND (LOWER(name)=LOWER(?) OR (email IS NOT NULL AND LOWER(email)=LOWER(?)))""",
-                (key, name, name),
-            ).fetchone()
-            if not row:
-                raise HTTPException(404, "No account found with that email or username.")
-            if row["password_hash"]:
-                if not data.password or not verify_password(data.password, row["password_hash"]):
-                    raise HTTPException(401, "Incorrect password. Please try again.")
-            uid = row["id"]
+            candidates = db.execute(
+                """SELECT id, device, password_hash FROM learners
+                   WHERE password_hash IS NOT NULL
+                     AND (name = ? COLLATE NOCASE OR email = ? COLLATE NOCASE)""",
+                (name, name),
+            ).fetchall()
+            matches = [r for r in candidates if data.password and verify_password(data.password, r["password_hash"])]
+            if len(matches) > 1:
+                # Existing device-scoped accounts may share identifiers and passwords.
+                matches = [r for r in matches if r["device"] == key]
+                if len(matches) != 1:
+                    raise HTTPException(409, "Multiple accounts match. Use your unique email or original device.")
+            if not matches:
+                raise HTTPException(401, "Incorrect email, username, or password.")
+            uid = matches[0]["id"]
         elif action == "signup":
+            if len(name) > 36 or name.casefold() == "sample learner":
+                raise HTTPException(400, "Choose a different username, up to 36 characters.")
             if not data.password or len(data.password) < 6:
                 raise HTTPException(400, "Password must be at least 6 characters.")
             dup = db.execute(
-                """SELECT id FROM learners
-                WHERE device=? AND (LOWER(name)=LOWER(?) OR (? IS NOT NULL AND LOWER(email)=LOWER(?)))""",
-                (key, name, email, email),
+                """SELECT id FROM learners WHERE password_hash IS NOT NULL AND
+                   (name COLLATE NOCASE IN (?, ?) OR email COLLATE NOCASE IN (?, ?))""",
+                (name, email, name, email),
             ).fetchone()
             if dup:
-                raise HTTPException(409, "An account with this name or email already exists on this device.")
+                raise HTTPException(409, "An account with this name or email already exists.")
             pw_hash = hash_password(data.password)
             uid = db.execute(
                 "INSERT INTO learners(device,name,email,age,password_hash,goal) VALUES (?,?,?,?,?,?)",
                 (key, name, email, data.age, pw_hash, data.goal),
             ).lastrowid
         else:
-            row = db.execute(
-                "SELECT id FROM learners WHERE device=? AND name=?", (key, name)
-            ).fetchone()
-            if row:
-                uid = row["id"]
-            else:
-                uid = db.execute(
-                    "INSERT INTO learners(device,name,goal) VALUES (?,?,?)",
-                    (key, name, data.goal),
-                ).lastrowid
-                db.execute("INSERT INTO completed VALUES (?,1)", (uid,))
-                db.execute("INSERT INTO activity VALUES (?,?,15)", (uid, str(today())))
+            uid = db.execute(
+                "INSERT INTO learners(name, goal) VALUES (?, ?)", (name, data.goal)
+            ).lastrowid
         token = secrets.token_urlsafe(32)
         db.execute(
             "DELETE FROM sessions WHERE token=?",
@@ -163,7 +160,7 @@ def reset_password(data: ResetPassword, req: Request, response: Response):
         ident = data.identifier.strip()
         row = db.execute(
             """SELECT id FROM learners
-            WHERE device=? AND (LOWER(name)=LOWER(?) OR (email IS NOT NULL AND LOWER(email)=LOWER(?)))""",
+            WHERE device=? AND password_hash IS NOT NULL AND (LOWER(name)=LOWER(?) OR (email IS NOT NULL AND LOWER(email)=LOWER(?)))""",
             (key, ident, ident),
         ).fetchone()
         if not row:
@@ -248,6 +245,7 @@ def state(req: Request):
             },
         ]
         return {
+            "id": u["id"],
             "name": u["name"],
             "goal": u["goal"],
             "joined": u["joined"],

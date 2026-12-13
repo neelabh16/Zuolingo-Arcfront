@@ -154,11 +154,12 @@ export default function Dashboard({ path, guidebookUnit }: { path: string; guide
   const [soonFeature, setSoonFeature] = useState("");
   const [viewSection, setViewSection] = useState(1);
   const [sectionDetail, setSectionDetail] = useState<(typeof COURSE_SECTIONS)[number]>();
+  const learnerId = learner?.id;
   useEffect(() => {
-    localStorage.removeItem("zu_section");
-    const savedView = Number(localStorage.getItem("zu_view_section") || "1");
-    if (savedView >= 1 && savedView <= 8) setViewSection(savedView);
-  }, []);
+    if (!learnerId) return;
+    const savedView = Number(localStorage.getItem(`zu_view_section_${learnerId}`) || "1");
+    setViewSection(savedView >= 1 && savedView <= 8 ? savedView : 1);
+  }, [learnerId]);
   useEffect(() => {
     function onScroll() {
       setShowTop(window.scrollY > 360);
@@ -833,7 +834,7 @@ export default function Dashboard({ path, guidebookUnit }: { path: string; guide
                           className="btn blue secbtn"
                           onClick={() => {
                             setViewSection(sec.id);
-                            localStorage.setItem("zu_view_section", String(sec.id));
+                            localStorage.setItem(`zu_view_section_${learner.id}`, String(sec.id));
                             router.push("/learn");
                           }}
                         >
@@ -848,7 +849,7 @@ export default function Dashboard({ path, guidebookUnit }: { path: string; guide
                               await api(`jump/11?section=${sec.id}`, {});
                               await refresh();
                               setViewSection(sec.id);
-                              localStorage.setItem("zu_view_section", String(sec.id));
+                              localStorage.setItem(`zu_view_section_${learner.id}`, String(sec.id));
                               setMessage(`Unlocked ${sec.title}! (+25 XP)`);
                             } catch (e) {
                               setMessage((e as Error).message);

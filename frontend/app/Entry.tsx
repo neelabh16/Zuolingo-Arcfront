@@ -678,7 +678,7 @@ export function Entry({ path }: { path: string }) {
             className={err ? "invalid" : undefined}
             placeholder={signup ? t.auth.namePlaceholder : t.auth.emailOrUser}
             value={name}
-            maxLength={36}
+            maxLength={signup ? 36 : 120}
             required
             onChange={(e) => {
               setName(e.target.value);
