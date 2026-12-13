@@ -5,12 +5,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 DB = Path(
-    os.environ.get(
-        "ZUOLINGO_DB",
-        "/tmp/zuolingo.sqlite3"
-        if os.environ.get("VERCEL")
-        else str(Path(__file__).with_name("zuolingo.sqlite3")),
-    )
+    os.environ.get("ZUOLINGO_DB", str(Path(__file__).with_name("zuolingo.sqlite3")))
 )
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS units(id INTEGER PRIMARY KEY, title TEXT NOT NULL, section INTEGER DEFAULT 1);
