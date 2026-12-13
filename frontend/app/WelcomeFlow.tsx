@@ -945,7 +945,7 @@ export default function WelcomeFlow({ onExit, theme }: { onExit: () => void; the
         <main className="speakcenter">
           <div className="topbubble">
             {stage === -1
-              ? t.welcome.hiDuo
+              ? t.welcome.hiZuo
               : t.welcome.partyStarted}
           </div>
           <DuoIntro mode={stage === -1 ? "wave" : "party"} />
