@@ -2,11 +2,17 @@ import { NextRequest } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+const publicApi = "https://zuolingo-api.onrender.com";
+
 function resolveOrigin(): string {
+  // This free Render API accepts traffic at its public URL.
+  if (process.env.RENDER_EXTERNAL_HOSTNAME === "zuolingo-web.onrender.com") {
+    return publicApi;
+  }
   const raw = process.env.API_ORIGIN?.trim();
   if (!raw) {
     return process.env.NODE_ENV === "production"
-      ? "https://zuolingo-api.onrender.com"
+      ? publicApi
       : "http://127.0.0.1:8013";
   }
   if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
@@ -42,7 +48,10 @@ async function proxy(
       cache: "no-store",
       redirect: "manual",
     });
-  } catch {
+  } catch (error) {
+    const cause = error instanceof Error ? error.cause : undefined;
+    const code = cause && typeof cause === "object" && "code" in cause ? cause.code : "FETCH_FAILED";
+    console.error("Zuolingo API connection failed", { code });
     return Response.json({ detail: "Backend API is unreachable." }, { status: 502 });
   }
 
