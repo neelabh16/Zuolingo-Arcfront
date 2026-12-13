@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: zuolingo-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+
+  - type: web
+    name: zuolingo-web
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- -p $PORT
+    envVars:
+      - key: API_ORIGIN
+        fromService:
+          type: web
+          name: zuolingo-api
+          property: host
+      - key: NODE_VERSION
+        value: "22"
