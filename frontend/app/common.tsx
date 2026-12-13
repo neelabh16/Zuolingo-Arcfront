@@ -44,14 +44,19 @@ export type Exercise = {
 };
 export function speakText(prompt: string, forcedLang?: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  const meansMatch = prompt.match(/^(.+?)\s+means\s+[“"]_+[”"]/i);
   const quoted = prompt.match(/[“"]([^”"]+)[”"]/);
-  const text = quoted ? quoted[1] : prompt.replace(/___/g, "blank");
+  const text = meansMatch
+    ? meansMatch[1].trim()
+    : quoted && !/^_+$/.test(quoted[1].trim())
+      ? quoted[1].trim()
+      : prompt.replace(/_+/g, "blank");
   const isSpanish =
     forcedLang === "es-ES" ||
     (!forcedLang &&
       (/¿|¡|[áéíóúñ]/i.test(text) ||
         prompt.startsWith("What does") ||
-        prompt.includes("means “___”") ||
+        Boolean(meansMatch) ||
         /^(Hola|Soy|Sí|Un|Pan|La|Mi)\b/i.test(text)));
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = isSpanish ? "es-ES" : forcedLang || "en-US";
