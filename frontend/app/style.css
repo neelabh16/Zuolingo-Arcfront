@@ -327,10 +327,16 @@ img {
 }
 .flagstrip > div {
   display: flex;
+  flex: 1;
+  min-width: 0;
   gap: 32px;
   max-width: 920px;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
+}
+.flagstrip > div button {
+  flex-shrink: 0;
 }
 .flagstrip button {
   display: flex;
