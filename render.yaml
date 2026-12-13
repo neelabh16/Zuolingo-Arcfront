@@ -24,6 +24,6 @@ services:
         fromService:
           type: web
           name: zuolingo-api
-          property: host
+          property: hostport
       - key: NODE_VERSION
         value: "22"
