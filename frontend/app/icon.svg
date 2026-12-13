@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>Zuolingo owl</title>
+  <defs>
+    <linearGradient id="feathers" x2=".7" y2="1">
+      <stop stop-color="#ffa33d"/>
+      <stop offset="1" stop-color="#d54a17"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#feathers)" d="M2 4Q2 2 4 3L10 6Q16 4 22 6L28 3Q30 2 30 4V18C30 26 24 31 16 31S2 26 2 18Z"/>
+  <path fill="#fff" d="M5 16c0-4 2-7 5.5-7S16 12 16 16s-2 7-5.5 7S5 20 5 16Zm11 0c0-4 2-7 5.5-7S27 12 27 16s-2 7-5.5 7S16 20 16 16Z"/>
+  <g fill="#482820">
+    <rect x="10" y="12" width="4.5" height="8" rx="2.25"/>
+    <rect x="17.5" y="12" width="4.5" height="8" rx="2.25"/>
+  </g>
+  <path fill="#ffcf54" d="M12 21q4-5 8 0l-4 4Z"/>
+</svg>

@@ -1,0 +1,160 @@
+/* The supplied artwork supplies the long colour sweep. Short gradients use its sampled stops. */
+:root {
+  --warm-art: url("/art/warm-gradient.avif");
+  --warm-action: linear-gradient(110deg, #c34a12 0%, #c74613 40%, #ac2817 72%, #901c22 100%);
+  --warm-lettering: linear-gradient(115deg, #e97019 5%, #d94d15 44%, #aa2321 85%);
+  --warm-progress: linear-gradient(90deg, #ffba31, #ff8103 40%, #d14316 78%, #ac2226);
+}
+.btn.green:not(:disabled),.lower-landing .start-button {
+  color: #fff;
+  background-color: #a72d04;
+  background-image: linear-gradient(0deg,rgba(255,164,93,.12),rgba(68,12,0,.16)),var(--warm-art);
+  background-position: center,50% 61%;
+  background-size: cover,100% 220%;
+  border-bottom-color: #a32c16;
+}
+.brand,.feature-rows .marketing h2,.english-panel .english-copy h2,.closing-panel .scene-heading h2{
+  color:#b83a03;
+  background-image:var(--warm-lettering);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.brand:before {background:var(--warm-action)}
+.meter:not(.questrow .meter) i,.secbar i{background-image:var(--warm-progress)}
+:is(.unit1,.unit3,.unit4,.unit7,.unit10) .banner,
+:is(.unit1,.unit3,.unit4,.unit7,.unit10) .node.current{
+  background-image:var(--warm-action);
+}
+.lower-landing .lower-footer{
+  background-color:#970907;
+  background-image:linear-gradient(180deg,#f57818 0,rgba(126,40,12,.39) 16%,rgba(197,78,49,.15) 100%),var(--warm-art);
+  background-size:100% 100%,cover;
+  background-position:center;
+}
+.lower-footer .foot-columns h3,.lower-footer .foot-language h3{color:#fff;text-shadow:0 1px 2px rgba(90,20,0,.3)}
+.lower-footer .foot-columns a,.lower-footer .foot-language button{color:#fff3e0;text-shadow:0 1px 2px rgba(90,20,0,.25)}
+.lower-footer .foot-language{border-color:#ffbc7e}
+@media(forced-colors:active){.brand,.feature-rows .marketing h2,.english-panel .english-copy h2,.closing-panel .scene-heading h2{-webkit-text-fill-color:CanvasText}}
+
+/* Course selection and guided setup */
+.coursepicker h1 { margin-bottom: clamp(32px, 6vh, 64px); }
+.coursepicker .option { transition: background-color .14s, border-color .14s, transform .12s; }
+.darkonboard .onbody { margin-block: auto; padding-block: 24px 32px; }
+.darkonboard .onmeter:not(.gold) i { background-image: var(--warm-progress); }
+.darkonboard .oncard.sel {
+  color: #ffbc83;
+  border-color: #f99850;
+  background: #352820;
+}
+.darkonboard .onfoot { position: sticky; bottom: 0; z-index: 2; }
+.darkonboard .oncard:active, .coursepicker .option:active { transform: translateY(2px); }
+.darkonboard :focus-visible, .coursepicker :focus-visible, .shell[data-page="learn"] :focus-visible {
+  outline: 3px solid #f99850;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .coursepicker .option:hover { border-color: #da8248; background: #fff6ed; }
+}
+@media (max-width: 650px) {
+  .darkonboard .onfoot { padding-block: 14px max(14px, env(safe-area-inset-bottom)); }
+  .darkonboard .onfoot .btn { min-width: 0; }
+  .darkonboard .onfoot .onnext { flex: 1; max-width: 320px; }
+}
+
+/* Keep the open lesson above the path and its label clear of the card. */
+.shell[data-page="learn"] .station:has(.nodecard) { z-index: 3; }
+.shell[data-page="learn"] .node { transition: transform .1s, box-shadow .1s, filter .14s; }
+.shell[data-page="learn"] .nodecard { padding: 16px; border-radius: 16px; }
+.shell[data-page="learn"] .nodecard b { font-size: 19px; }
+.shell[data-page="learn"] .nodecard p { margin: 4px 0 12px; }
+@media (max-width: 480px) {
+  .shell[data-page="learn"] .nodecard { width: min(220px, calc(100vw - 154px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .darkonboard .onbody { animation: welcome-step-in .2s ease-out; }
+  .shell[data-page="learn"] .nodecard { animation: lesson-card-in .16s ease-out; transform-origin: top; }
+  @keyframes welcome-step-in {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes lesson-card-in {
+    from { opacity: 0; scale: .96; }
+    to { opacity: 1; scale: 1; }
+  }
+}
+
+/* Desktop geometry sampled from the English, Spanish-course interface. */
+@media (min-width: 861px) {
+  .coursepicker { max-width: 892px; padding-top: 138px; }
+  .coursepicker h1 { font-size: 32px; line-height: 40px; margin: 0 0 86px; }
+  .coursepicker > div { grid-template-columns: repeat(4, 200px); justify-content: end; gap: 24px 13px; }
+  .coursepicker .option { height: 217px; font-size: 17px; line-height: 20.4px; }
+  .coursepicker img, .coursepicker .subject { width: 88px; height: 68px; margin-bottom: 18px; }
+}
+@media (min-width: 801px) {
+  .darkonboard .onhead { width: min(1036px, 92%); margin-top: 41px; gap: 16px; }
+  .darkonboard .onback { width: 18px; height: 18px; }
+  .darkonboard .onbody:has(.on2col) { width: min(742.4px, 92%); }
+  .darkonboard .on2col, .darkonboard .on1col { gap: 16px; }
+  .darkonboard .on2col .oncard { min-height: 77.6px; }
+  .darkonboard .on1col { width: min(484px, 100%); }
+  .darkonboard .on1col .oncard { min-height: 61.6px; }
+  .darkonboard .oncard { font-size: 17px; line-height: 20px; border-radius: 12px; }
+  .darkonboard .onfoot > div { width: min(1092px, 92%); }
+  .darkonboard .onnext { min-width: 159.4px; height: 50px; border-radius: 16px; }
+}
+@media (min-width: 1181px) {
+  .shell:is([data-page="learn"],[data-page="sections"]) .workspace { padding: 24px 24px 80px; gap: 48px; }
+  .shell:is([data-page="learn"],[data-page="sections"]) .rail { width: 368px; }
+  .shell:is([data-page="learn"],[data-page="sections"]) .navitem { height: 51.2px; margin-bottom: 8px; }
+  .shell:is([data-page="learn"],[data-page="sections"]) .side .brand { height: 30px; margin: 2px 16px 30px; font-size: 26px; }
+  .shell:is([data-page="learn"],[data-page="sections"]) .side .brand::before { width: 30px; height: 30px; }
+  .shell:is([data-page="learn"],[data-page="sections"]) .railcard { padding: 18px; margin-bottom: 16px; }
+  .shell:is([data-page="learn"],[data-page="sections"]) .topstats { height: 52px; margin-bottom: 16px; }
+  .shell:is([data-page="learn"],[data-page="sections"]) .railcard h3 { font-size: 19px; line-height: 28px; }
+  .shell:is([data-page="learn"],[data-page="sections"]) .guestbtn { min-height: 50px; border-radius: 16px; }
+  .secpage .sectopbar { height: 80px; margin-bottom: 16px; }
+  .secpage .seccard { grid-template-columns: minmax(0, .44fr) minmax(0, .56fr); gap: 26px; min-height: 291px; padding: 21px 24px; margin-bottom: 16px; }
+  .secpage .seccard.open { min-height: 309px; }
+  .secpage .secleft { align-self: stretch; gap: 0; }
+  .secpage .secdetails { font-size: 16px; line-height: 44px; min-height: 48px; }
+  .secpage .secleft h2 { font-size: 25px; line-height: 34px; }
+  .secpage .secbtn { height: 50px; margin-top: auto; border-radius: 12px; }
+}
+
+/* Neutral surfaces are shared by every screen with an appearance preference. */
+[data-theme="light"] {
+  color-scheme: light;
+  --ui-paper: #fff;
+  --ui-subtle: #f7f7f7;
+  --ui-line: #e5e5e5;
+  --ui-text: #3c3c3c;
+  --ui-quiet: #777;
+  --ui-selected: #ddf4ff;
+  --ui-select-border: #84d8ff;
+}
+:is(.darkauth,.darkonboard)[data-theme="light"],
+.darkauth[data-theme="light"] :is(h1,input,.btn.social.apple,.forgotbtn:hover),
+.darkonboard[data-theme="light"] :is(.duobubble,.topbubble,.oncard,.piccard,.meaningopt,.paircols button) {
+  color: var(--ui-text);
+}
+.darkauth[data-theme="light"] .btn.social.apple svg { fill: currentColor; }
+.darkauth[data-theme="light"] .btn.blue:not(:disabled) { color: white; background: #1cb0f6; }
+.darkonboard[data-theme="light"] .oncard.sel {
+  color: #a74510; border-color: #ffac70; background: #fff0df;
+}
+.darkonboard[data-theme="light"] .onfoot.good { background: #ffe8cc; color: #98410a; }
+.darkonboard[data-theme="light"] .onfoot.bad { background: #ffdfe0; color: #b82731; }
+.lesson[data-theme="light"] .option.selected { background: #ddf4ff; border-color: #84d8ff; }
+.shell[data-theme="light"] :is(.secbubble,.secbubble:after) { background: white; border-color: #e5e5e5; }
+.shell[data-theme="light"] .navitem.active { color: #1899d6; border-color: #84d8ff; }
+.darkauth[data-theme="light"] .guestbox { background: #fff4e6; border-color: #ffc38c; }
+.darkauth[data-theme="light"] .guestbox p { color: #82512e; }
+.darkonboard[data-theme="light"] :is(.piccard.sel,.piccard.good,.meaningopt.good) {
+  background: #fff0df; border-color: #ffac70; color: #99440f;
+}
+.darkonboard[data-theme="light"] :is(.piccard.bad,.meaningopt.bad,.pairbtn.bad) {
+  background: #ffebeb; border-color: #ff8585; color: #ad2932;
+}
+.darkonboard[data-theme="light"] .loadcenter p { color: #777; }

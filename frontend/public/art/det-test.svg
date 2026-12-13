@@ -1,0 +1,46 @@
+<svg width="420" height="360" viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Orange tilted smartphone -->
+  <g transform="translate(150 235) rotate(-14)">
+    <rect x="-84" y="-110" width="168" height="220" rx="22" fill="#FF9600"/>
+    <rect x="-84" y="-120" width="168" height="220" rx="22" fill="#FFB100"/>
+    <rect x="-72" y="-108" width="144" height="196" rx="14" fill="#FFFFFF"/>
+    <rect x="-56" y="46" width="112" height="28" rx="9" fill="#f06a01"/>
+  </g>
+  <!-- Character stepping out of phone -->
+  <g transform="translate(115 110)">
+    <!-- Legs & shoes -->
+    <path d="M24 92L8 122L22 128L38 100Z" fill="#1CB0F6"/>
+    <path d="M46 92L48 128L64 128L62 92Z" fill="#1CB0F6"/>
+    <circle cx="12" cy="126" r="6" fill="#FF4B4B"/>
+    <circle cx="56" cy="130" r="6" fill="#FF4B4B"/>
+    <!-- Torso -->
+    <rect x="22" y="54" width="42" height="40" rx="14" fill="#FF9600"/>
+    <rect x="22" y="84" width="42" height="8" rx="4" fill="#FF4B4B"/>
+    <!-- Head & hair -->
+    <circle cx="42" cy="34" r="22" fill="#9C6144"/>
+    <path d="M18 32C16 14 34 4 54 12C66 18 68 32 62 38C50 26 30 26 18 32Z" fill="#2D2D2D"/>
+    <!-- Yellow headband -->
+    <path d="M22 24C34 16 50 18 60 26L56 32C46 26 34 24 24 30Z" fill="#FFC800"/>
+    <!-- Eyes & smile -->
+    <circle cx="35" cy="36" r="3" fill="#FFFFFF"/>
+    <circle cx="49" cy="36" r="3" fill="#FFFFFF"/>
+    <circle cx="35" cy="36" r="1.5" fill="#2D2D2D"/>
+    <circle cx="49" cy="36" r="1.5" fill="#2D2D2D"/>
+    <path d="M38 44C41 47 45 47 48 44" stroke="#2D2D2D" strokeWidth="2" strokeLinecap="round"/>
+  </g>
+  <!-- Brown burst/hand behind green seal -->
+  <g transform="translate(275 135)">
+    <ellipse cx="0" cy="0" rx="74" ry="74" fill="#A66B53"/>
+    <ellipse cx="-58" cy="-42" rx="22" ry="28" transform="rotate(-30 -58 -42)" fill="#A66B53"/>
+    <ellipse cx="38" cy="-64" rx="22" ry="30" transform="rotate(20 38 -64)" fill="#A66B53"/>
+    <ellipse cx="68" cy="-12" rx="24" ry="26" transform="rotate(60 68 -12)" fill="#A66B53"/>
+  </g>
+  <!-- Green wavy Duolingo English Test seal -->
+  <g transform="translate(262 142)">
+    <path d="M0 -72C16 -72 24 -60 36 -56C48 -52 60 -52 66 -40C72 -28 66 -16 70 -4C74 8 76 20 68 30C60 40 48 42 40 52C32 62 24 72 10 70C-4 68 -14 58 -28 60C-42 62 -54 58 -60 46C-66 34 -60 22 -66 10C-72 -2 -74 -14 -66 -26C-58 -38 -46 -40 -38 -52C-30 -64 -16 -72 0 -72Z" fill="#f06a01"/>
+    <!-- White Duo silhouette inside seal -->
+    <path d="M-28 -24C-34 -34 -22 -42 -12 -34C-4 -28 8 -28 16 -34C26 -42 38 -34 32 -24C40 -12 42 8 32 22C20 38 -16 40 -28 24C-38 10 -36 -10 -28 -24Z" fill="#FFFFFF"/>
+    <ellipse cx="-26" cy="34" rx="10" ry="5" transform="rotate(-24 -26 34)" fill="#FFFFFF"/>
+    <ellipse cx="22" cy="36" rx="10" ry="5" transform="rotate(24 22 36)" fill="#FFFFFF"/>
+  </g>
+</svg>

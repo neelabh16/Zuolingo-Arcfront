@@ -1,0 +1,221 @@
+body:has(.feature-rows) .landinghead {
+  padding-inline: 15px;
+  transition:
+    border-color 0.3s,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body:has(.feature-rows) .landinghead > div {
+  max-width: 988px;
+}
+body:has(.feature-rows) .hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 70px 0 0;
+}
+body:has(.feature-rows) .heroinner {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 10px 15px 20px;
+}
+body:has(.feature-rows) .heroart {
+  left: auto;
+  width: min(273px, 100%);
+  flex: none;
+}
+body:has(.feature-rows) .herocopy {
+  width: min(345px, 100%);
+  text-align: center;
+}
+body:has(.feature-rows) .herocopy h1 {
+  font:
+    700 32px/1.375 Din,
+    sans-serif;
+  margin: 10px 0 20px;
+}
+body:has(.feature-rows) .herocopy .btn {
+  height: 50px;
+  min-height: 50px;
+  width: min(330px, 100%);
+  margin: 0 auto;
+}
+body:has(.feature-rows) .herocopy .btn + .btn {
+  margin-top: 12px;
+}
+body:has(.feature-rows) .flagstrip {
+  display: none;
+}
+.feature-rows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 96px;
+  padding: 96px 0;
+  overflow: hidden;
+}
+.feature-rows .marketing,
+.feature-rows .marketing:nth-of-type(even) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 32px;
+  padding: 0 15px;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+}
+.feature-rows .marketing > div:first-child {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+  max-width: 100%;
+}
+.feature-rows .marketing h2 {
+  font:
+    700 36px/1.25 Feather,
+    Din,
+    sans-serif;
+  letter-spacing: normal;
+  max-width: 340px;
+  margin: 0;
+}
+.feature-rows .marketing p {
+  font-size: 17px;
+  line-height: 24px;
+  margin: 0;
+  max-width: 330px;
+}
+.feature-rows .feature-art {
+  width: min(345px, 100%);
+  aspect-ratio: 1;
+  flex: none;
+  position: relative;
+  line-height: 0;
+}
+.feature-rows .feature-art > img,
+.feature-rows .feature-art > div,
+.feature-rows .feature-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  display: block;
+}
+.feature-art:not(:has(.playing)) > div,
+.feature-art:has(.playing) > img {
+  visibility: hidden;
+}
+@media (min-width: 768px) {
+  body:has(.feature-rows) .landinghead {
+    padding-inline: 40px;
+  }
+  body:has(.feature-rows) .hero {
+    min-height: calc(100svh - 80px);
+  }
+  body:has(.feature-rows) .heroinner {
+    padding: 16px 40px 48px;
+  }
+  body:has(.feature-rows) .heroart {
+    width: 424px;
+  }
+  body:has(.feature-rows) .herocopy {
+    width: 480px;
+  }
+  body:has(.feature-rows) .herocopy h1 {
+    margin: 16px 0 40px;
+  }
+  body:has(.feature-rows) .flagstrip {
+    display: flex;
+    height: 80px;
+    gap: 30px;
+    padding: 0 40px;
+  }
+  body:has(.feature-rows) .flagstrip > div {
+    width: 100%;
+    max-width: 1002px;
+    gap: 23px;
+  }
+  body:has(.feature-rows) .flagstrip > button {
+    padding: 0;
+    width: 14px;
+  }
+  body:has(.feature-rows) .flagstrip img {
+    width: 36px;
+    height: 28px;
+  }
+  .feature-rows .marketing {
+    padding: 0;
+  }
+  .feature-rows .marketing h2 {
+    font-size: 48px;
+    max-width: 503px;
+  }
+  .feature-rows .marketing p {
+    max-width: 473px;
+  }
+  .feature-rows .feature-art {
+    width: 452px;
+  }
+}
+@media (min-width: 1080px) {
+  body:has(.feature-rows) .heroinner {
+    width: 988px;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 80px;
+    padding: 48px 0;
+  }
+  body:has(.feature-rows) .heroart {
+    margin-right: -65px;
+  }
+  body:has(.feature-rows) .herocopy h1 {
+    margin: 0 0 40px;
+  }
+  .feature-rows {
+    gap: 0;
+  }
+  .feature-rows .marketing,
+  .feature-rows .marketing:nth-of-type(even) {
+    flex-direction: row;
+    width: 988px;
+    padding: 0;
+    gap: 101px;
+  }
+  .feature-rows .marketing:nth-of-type(even) {
+    flex-direction: row-reverse;
+  }
+  .feature-rows .marketing > div:first-child {
+    align-items: flex-start;
+    text-align: start;
+    width: 473px;
+    flex: none;
+  }
+  .feature-rows .marketing.m3 > div:first-child {
+    width: 503px;
+  }
+  .feature-rows .feature-art {
+    width: 530px;
+  }
+}
+@media (max-width: 767px) {
+  body:has(.feature-rows) .landinghead .plain {
+    display: none;
+  }
+  body:has(.feature-rows) .landinghead > div {
+    justify-content: center;
+  }
+  body:has(.feature-rows) .landinghead > div:has(.navcta) {
+    justify-content: space-between;
+  }
+}
