@@ -2,7 +2,7 @@
 
 **Live Demo:** [https://zuolingo-web.onrender.com/](https://zuolingo-web.onrender.com/)
 
-A full-stack Duolingo clone Spanish learning application built with **Next.js (TypeScript)**, **Python (FastAPI)**, and **SQLite**.
+A full-stack Duolingo clone built with **Next.js (TypeScript)**, **Python (FastAPI)**, and **SQLite**.
 
 Start at the landing page (`/`), explore the interactive language carousel and multi-language site switcher, click **Get started** for the onboarding flow (`/welcome`), or open `/login` / `/signup` and choose **Start as Sample / Guest Learner** for instant access.
 
